@@ -1,0 +1,27 @@
+const mysql = require('mysql2/promise');
+
+const pool = mysql.createPool({
+  host: process.env.DB_HOST || 'localhost',
+  port: process.env.DB_PORT || 3306,
+  database: process.env.DB_NAME || 'store_rating_db',
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || 'MySQL@2025#',
+  waitForConnections: true,
+  connectionLimit: 20,
+  queueLimit: 0,
+});
+
+// Test database connection
+const testConnection = async () => {
+  try {
+    const connection = await pool.getConnection();
+    console.log('📊 Connected to MySQL database');
+    connection.release();
+  } catch (err) {
+    console.error('❌ Database connection error:', err);
+  }
+};
+
+testConnection();
+
+module.exports = pool;
